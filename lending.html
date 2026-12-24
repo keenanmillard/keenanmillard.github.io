@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consumer lending | Keenan Millard</title>
+<style>
+:root{--bg:#f6f5f1;--ink:#192f47;--teal:#254e78;--mint:#baf4d0;--line:#c7cbd0;--muted:#475463;--clay:#903d33;--paper:#fff;--soft:#eaf0f6}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fff}.wrap,main{max-width:1190px;margin:auto;padding:0 28px}.wrap{padding-block:24px 27px}
+.eyebrow,.tiny,th{text-transform:uppercase;font-weight:700;letter-spacing:1.15px;font-size:11px}
+.eyebrow{color:var(--mint);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(32px,5vw,48px)/1.13 Georgia,serif;letter-spacing:-1.1px;margin:16px 0 8px}header p{color:#d1e3dd}
+h2{font-size:19px;line-height:1.28;letter-spacing:-.35px}h3{font-size:14px}
+main{padding-bottom:30px}.controls,.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}.controls{padding:20px 0;align-items:end;justify-content:flex-start}.space{flex:1}
+label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-weight:650;font-size:12px}
+select,button{cursor:pointer;border-radius:5px;font-weight:600;line-height:1.3;font-family:inherit;font-size:14px;color:var(--ink);border:1px solid #acbbb6;background:white;min-height:42px;padding:8px 12px}
+button{font-weight:600}button:hover,select:hover{border-color:var(--teal)}button#export{background:var(--teal);color:white;border-color:var(--teal)}:focus-visible{outline:3px solid #cf7137;outline-offset:3px}
+.card,.metrics{background:var(--paper);border:1px solid var(--line);border-radius:9px;min-width:0;padding:21px}
+.metrics{padding:0;overflow:hidden}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{padding:16px 19px}.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi span,.note,.small,footer{color:var(--muted);font-size:13px}.kpi span{font-weight:600}
+.kpi b{font-size:clamp(25px,2.4vw,31px);display:block;letter-spacing:-1px;line-height:1.3;margin:4px 0}
+.kpi small{font-size:12px;color:var(--muted)}.tiny{color:var(--teal)}
+#scope{background:var(--soft);padding:11px 19px;color:#192f47;font-size:14px;font-weight:650}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:14px;margin:14px 0}.note{margin-top:6px}.box{margin-top:14px}
+.barline{display:grid;grid-template-columns:35px 1fr 82px;gap:10px;align-items:center;margin:11px 0;font-size:13px}
+.track{display:block;background:#f6f5f1;height:14px}.bar{height:100%;display:block;background:#c7cbd0}
+.current .bar{background:var(--teal)}.prior .bar{background:#628595}.barline strong{text-align:right}.current strong{color:var(--teal)}.prior strong{color:#436679}
+.key{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin:12px 0}.key i{display:inline-block;width:10px;height:10px;margin-right:5px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid #c7cbd0}td:first-child,th:first-child{text-align:left;padding-left:2px}td:last-child,th:last-child{padding-right:2px}th{color:var(--muted);font-size:10px;letter-spacing:.65px}tfoot td{font-weight:bold;border:0}tbody tr:hover{background:#f6f5f1}.scroll{overflow-x:auto;margin-top:9px}
+#funnel th,#funnel td{padding:9px 3px}.negative{color:var(--clay)}.positive{color:var(--teal)}#explain{margin-top:14px;padding:12px;background:var(--soft);font-size:13px}details{margin-top:16px}summary{font-weight:650;cursor:pointer}details p{font-size:14px;margin-top:12px;max-width:95ch}footer{margin-top:18px}#measure{font-size:13px;min-height:36px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.space{display:none}}
+@media(max-width:580px){main,.wrap{padding-inline:14px}.wrap{padding-block:20px}.eyebrow{font-size:10px}.controls{display:grid;grid-template-columns:1fr 1.2fr;gap:9px;padding:13px 0}.controls label,.controls select{min-width:0;width:100%}.card{padding:15px}.kpi{padding:12px}.kpi b{font-size:clamp(20px,5.5vw,26px)}.kpi span,.kpi small{font-size:11px}.kpi small{display:block}#scope{padding:10px 12px;font-size:13px}.head{gap:8px}th,td{font-size:12px}th{font-size:10px}.scroll.wide td:first-child,.scroll.wide th:first-child{position:sticky;left:0;background:white;padding-right:9px}button,select{padding:8px;font-size:13px}#funnel{white-space:normal}#funnel td:not(:first-child){white-space:nowrap}#funnel td{font-size:11px}.barline{margin:10px 0}h2{font-size:18px}}
+@media print{body{background:white}header{background:white;color:var(--ink)}header p,.eyebrow{color:var(--muted)}.controls{display:none}main,.wrap{padding:10px}.grid{grid-template-columns:1fr 1fr}.kpi{padding:8px}.card{padding:9px;break-inside:avoid}.scroll{overflow:visible}td,th{padding:6px 3px;font-size:10px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#20242a}
+header{background:#fbf8ee;color:#192f47;border-top:5px double #192f47;border-bottom:1px solid #c5c6c8}
+header .eyebrow,header .top,header .top span,header small{color:#903d33;font:700 12px/1.5 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+header p{color:#303a47;font:italic 19px/1.4 Georgia,serif}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:0;color:#192f47}
+h1{font-weight:400;font-size:clamp(30px,4.5vw,48px)}h2{font-size:clamp(21px,3vw,27px);font-weight:400}
+h3{font-size:18px}button,select,.card,section,.note,.decision,details,.kpi,.metric,.track{border-radius:0!important;box-shadow:none!important}
+button,select{font-family:Arial,sans-serif}section,.card{border-color:#c5c8cb}section{box-shadow:none}main{padding-bottom:20px}
+#note,.note,.decision{border-color:#903d33;font:17px/1.45 Georgia,serif}
+a{color:#244974}small{letter-spacing:.01em}.metric{font-family:Georgia,serif}
+table{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums} th{font-family:Arial,sans-serif}
+.supplement{font:16px/1.48 Georgia,serif;border-top:1px solid #192f47;padding-top:18px;margin:20px auto 25px}
+@media(max-width:690px){header p{font-size:16px} h2{font-size:21px}section{min-width:0}.scroll{max-width:100%}label{max-width:100%}}
+</style>
+</head>
+<body>
+<meta name="robots" content="noindex"><style>
+.km-nav{display:flex;align-items:center;justify-content:space-between;max-width:1190px;margin:auto;padding:15px 24px;background:none}
+.km-nav a,.km-brief summary{font:600 1rem/1.4 Arial,sans-serif;color:#145958;cursor:pointer;text-underline-offset:4px}
+.km-brief{background:#e6f2f0;border-bottom:1px solid #bcd6cf;margin:0;padding:1rem max(24px,calc((100% - 1142px)/2))}
+.km-brief summary{display:list-item;width:fit-content}.km-brief p{max-width:72ch;font:1.13rem/1.58 Georgia,serif;color:#193149;margin:1rem 0}
+@media print{.km-nav{display:none}}@media(max-width:540px){.km-nav,.km-brief{padding:14px}}
+</style><div class="km-nav"><a href="index.html#studies">All studies</a><a href="Keenan_Millard_Business_Analysis.pdf#page=3">Full report (PDF)</a></div><header><div class="wrap"><div class="eyebrow"><span>Keenan Millard &nbsp; / &nbsp; Strategy &amp; operations</span><span>Synthetic data &nbsp; / &nbsp; Jan to Jun 2026</span></div>
+<h1>Consumer lending performance</h1><p>Explore how acquisition channels affect the mix of applications, funded loans and modeled contribution.</p></div></header><details class="km-brief"><summary>Read my analysis</summary><div><p>The fictional lender took 2,500 more applications in June than in April and funded 187 fewer loans. When I split that result by channel, paid social was the only source that added funded loans. It added 673 while the other four sources lost 860 combined.</p><p>What caught my attention was the verification step. Paid social’s share of applications more than doubled. Its own verification rate fell from about 75% to 54%. I calculated the effect of changing the mix and the effect of changing conversion rates in both possible orders. Both contributed to the decline. The simulation deliberately changes the traffic mix and verification probabilities.</p><p>The cost of acquiring a funded loan rose from about $83 to $105. But cutting paid social might give up worthwhile business. The channel’s contribution actually increased because it brought in more loans, even though the estimated value per loan fell.</p><p>I’d leave spending unchanged while checking referral tracking, incomplete forms and errors. If the evidence points to unclear instructions, a random test of a clearer checklist would be useful. At the June application rate, a two-point increase would take roughly 13,200 independent applicants to detect under the planning assumptions. Until the lender has measured unique people and their outcomes over the same time window, that is only a planning estimate.</p></div></details>
+<main>
+<div class="controls">
+<label>Acquisition channel<select id="channel"><option value="*">All channels</option></select></label>
+<label>Reporting period<select id="period"></select></label><div class="space"></div>
+<button id="reset" type="button">Reset filters</button><button id="export" type="button">Export CSV</button>
+</div>
+<noscript>Open this file in a browser with JavaScript enabled to explore the data.</noscript>
+<section class="metrics" aria-live="polite"><h2 id="scope"></h2><div class="summary" id="kpis"></div></section>
+<div class="grid">
+<section class="card"><div class="head"><h2>Six-month trend</h2><label><span class="sr">Trend metric</span><select id="measure"><option value="fund">Funding rate</option><option value="verify">Verification rate</option><option value="apps">Applications</option><option value="funded">Funded loans</option><option value="cac">Cost per loan</option><option value="value">Contribution per loan</option></select></label></div>
+<p class="note" id="context"></p><div id="bars"></div><div id="key" class="key"></div></section>
+<section class="card"><h2>Application funnel</h2><p id="fdesc" class="note"></p>
+<table id="funnel"><thead><tr><th>Stage</th><th>Count</th><th>Of previous</th><th>Of all</th></tr></thead><tbody id="stages"></tbody></table>
+<p id="explain"></p></section>
+</div>
+<section class="card"><h2 id="changeTitle"></h2><p class="note" id="chnote"></p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="Channel performance, scroll for monetary columns"><table id="detail"></table></div></section>
+<section class="card box"><h2 id="moneyTitle"></h2><p class="note">Loan-level revenue less modeled credit losses, servicing costs and acquisition spend. All amounts in USD.</p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="Modeled economics, scroll for all columns"><table id="economics"></table></div></section>
+<details class="card"><summary>Reading the numbers</summary>
+<p><b>Population.</b> The full simulation contains 100,000 applications for a fictional lender. Each application has a final status. Application month determines the cohort, even for funded loans. No unique borrower or funding date is available.</p>
+<p><b>Rates.</b> Funding and verification rates use all applications in scope. Funnel step rates use the preceding stage. The dashboard divides summed counts and calculates changes before rounding. A percentage point (pp) is the difference between two percentages.</p>
+<p><b>Design.</b> The simulation increases paid social’s application weight and lowers its verification probability in May and June. It assigns that channel 1.2 times the base loss rate draw and charges a fixed dollar amount per application for each channel. Results cannot establish a cause, realized profit or the return on another dollar of spend.</p>
+<p><b>Export.</b> The CSV includes one row per selected month and channel, with source dollar amounts and rates. In comparison mode it includes both periods. The trend always retains all six months for context.</p></details>
+<footer>Independent portfolio study by Keenan Millard. All records are fictional. No lender supplied these data.</footer>
+</main>
+<script id="cells" type="application/json">[{"month":"2026-01","channel":"Affiliate","applications":1742,"verified":1374,"approved":692,"funded":510,"principal_cents":103370000,"revenue_cents":25825570,"loss_cents":7662392,"service_cents":1799503,"spend_cents":6793800,"contribution_cents":9569875},{"month":"2026-01","channel":"Organic search","applications":4338,"verified":3744,"approved":2206,"funded":1703,"principal_cents":335880000,"revenue_cents":83804575,"loss_cents":25141623,"service_cents":5980103,"spend_cents":7374600,"contribution_cents":45308249},{"month":"2026-01","channel":"Paid search","applications":3777,"verified":3117,"approved":1632,"funded":1251,"principal_cents":244430000,"revenue_cents":60798452,"loss_cents":18460130,"service_cents":4389260,"spend_cents":16241100,"contribution_cents":21707962},{"month":"2026-01","channel":"Paid social","applications":2564,"verified":1929,"approved":928,"funded":706,"principal_cents":139730000,"revenue_cents":34822453,"loss_cents":12512233,"service_cents":2460837,"spend_cents":8974000,"contribution_cents":10875383},{"month":"2026-01","channel":"Referral","applications":2579,"verified":2333,"approved":1525,"funded":1164,"principal_cents":237870000,"revenue_cents":59312490,"loss_cents":17932032,"service_cents":4067410,"spend_cents":5673800,"contribution_cents":31639248},{"month":"2026-02","channel":"Affiliate","applications":1882,"verified":1508,"approved":710,"funded":538,"principal_cents":106400000,"revenue_cents":26685039,"loss_cents":7821991,"service_cents":1884478,"spend_cents":7339800,"contribution_cents":9638770},{"month":"2026-02","channel":"Organic search","applications":4563,"verified":3922,"approved":2317,"funded":1747,"principal_cents":345600000,"revenue_cents":87014649,"loss_cents":26297502,"service_cents":6117777,"spend_cents":7757100,"contribution_cents":46842270},{"month":"2026-02","channel":"Paid search","applications":3864,"verified":3149,"approved":1686,"funded":1266,"principal_cents":251490000,"revenue_cents":62893781,"loss_cents":18700514,"service_cents":4460718,"spend_cents":16615200,"contribution_cents":23117349},{"month":"2026-02","channel":"Paid social","applications":2543,"verified":1861,"approved":885,"funded":680,"principal_cents":128220000,"revenue_cents":31896915,"loss_cents":11631968,"service_cents":2394030,"spend_cents":8900500,"contribution_cents":8970417},{"month":"2026-02","channel":"Referral","applications":2648,"verified":2375,"approved":1553,"funded":1190,"principal_cents":235900000,"revenue_cents":59201132,"loss_cents":17804397,"service_cents":4192507,"spend_cents":5825600,"contribution_cents":31378628},{"month":"2026-03","channel":"Affiliate","applications":1921,"verified":1516,"approved":737,"funded":565,"principal_cents":111580000,"revenue_cents":27575627,"loss_cents":8308559,"service_cents":1958620,"spend_cents":7491900,"contribution_cents":9816548},{"month":"2026-03","channel":"Organic search","applications":4679,"verified":4055,"approved":2347,"funded":1765,"principal_cents":349950000,"revenue_cents":87694025,"loss_cents":25986093,"service_cents":6187237,"spend_cents":7954300,"contribution_cents":47566395},{"month":"2026-03","channel":"Paid search","applications":4088,"verified":3405,"approved":1813,"funded":1383,"principal_cents":279670000,"revenue_cents":69927041,"loss_cents":20920556,"service_cents":4822706,"spend_cents":17578400,"contribution_cents":26605379},{"month":"2026-03","channel":"Paid social","applications":2680,"verified":2017,"approved":938,"funded":724,"principal_cents":141440000,"revenue_cents":35441998,"loss_cents":12516221,"service_cents":2552219,"spend_cents":9380000,"contribution_cents":10993558},{"month":"2026-03","channel":"Referral","applications":2632,"verified":2392,"approved":1551,"funded":1161,"principal_cents":226530000,"revenue_cents":57006527,"loss_cents":17230516,"service_cents":4087850,"spend_cents":5790400,"contribution_cents":29897761},{"month":"2026-04","channel":"Affiliate","applications":2022,"verified":1594,"approved":817,"funded":616,"principal_cents":119150000,"revenue_cents":29762842,"loss_cents":8984922,"service_cents":2164431,"spend_cents":7885800,"contribution_cents":10727689},{"month":"2026-04","channel":"Organic search","applications":4859,"verified":4138,"approved":2486,"funded":1882,"principal_cents":372770000,"revenue_cents":93320555,"loss_cents":28033759,"service_cents":6579826,"spend_cents":8260300,"contribution_cents":50446670},{"month":"2026-04","channel":"Paid search","applications":4018,"verified":3349,"approved":1881,"funded":1438,"principal_cents":289840000,"revenue_cents":72295807,"loss_cents":21628260,"service_cents":5069358,"spend_cents":17277400,"contribution_cents":28320789},{"month":"2026-04","channel":"Paid social","applications":2813,"verified":2116,"approved":1000,"funded":767,"principal_cents":155140000,"revenue_cents":38702372,"loss_cents":13733778,"service_cents":2695275,"spend_cents":9845500,"contribution_cents":12427819},{"month":"2026-04","channel":"Referral","applications":2788,"verified":2523,"approved":1614,"funded":1245,"principal_cents":251610000,"revenue_cents":62830622,"loss_cents":18869121,"service_cents":4352431,"spend_cents":6133600,"contribution_cents":33475470},{"month":"2026-05","channel":"Affiliate","applications":2006,"verified":1597,"approved":772,"funded":579,"principal_cents":114980000,"revenue_cents":28908356,"loss_cents":8635474,"service_cents":2017365,"spend_cents":7823400,"contribution_cents":10432117},{"month":"2026-05","channel":"Organic search","applications":4373,"verified":3764,"approved":2177,"funded":1648,"principal_cents":325650000,"revenue_cents":80827542,"loss_cents":24377569,"service_cents":5779381,"spend_cents":7434100,"contribution_cents":43236492},{"month":"2026-05","channel":"Paid search","applications":4140,"verified":3414,"approved":1813,"funded":1346,"principal_cents":267300000,"revenue_cents":66990340,"loss_cents":20237581,"service_cents":4706023,"spend_cents":17802000,"contribution_cents":24244736},{"month":"2026-05","channel":"Paid social","applications":5263,"verified":3357,"approved":1586,"funded":1225,"principal_cents":242100000,"revenue_cents":60175662,"loss_cents":21685399,"service_cents":4325420,"spend_cents":18420500,"contribution_cents":15744343},{"month":"2026-05","channel":"Referral","applications":2218,"verified":2037,"approved":1296,"funded":967,"principal_cents":186350000,"revenue_cents":46576647,"loss_cents":14125809,"service_cents":3368875,"spend_cents":4879600,"contribution_cents":24202363},{"month":"2026-06","channel":"Affiliate","applications":1891,"verified":1491,"approved":723,"funded":542,"principal_cents":107130000,"revenue_cents":26719648,"loss_cents":7960744,"service_cents":1897610,"spend_cents":7374900,"contribution_cents":9486394},{"month":"2026-06","channel":"Organic search","applications":3946,"verified":3404,"approved":1969,"funded":1501,"principal_cents":290480000,"revenue_cents":72724490,"loss_cents":21776539,"service_cents":5269144,"spend_cents":6708200,"contribution_cents":38970607},{"month":"2026-06","channel":"Paid search","applications":4003,"verified":3353,"approved":1808,"funded":1340,"principal_cents":264310000,"revenue_cents":66099277,"loss_cents":19784647,"service_cents":4719267,"spend_cents":17212900,"contribution_cents":24382463},{"month":"2026-06","channel":"Paid social","applications":7048,"verified":3814,"approved":1862,"funded":1440,"principal_cents":285530000,"revenue_cents":71795839,"loss_cents":25767099,"service_cents":5016662,"spend_cents":24668000,"contribution_cents":16344078},{"month":"2026-06","channel":"Referral","applications":2112,"verified":1921,"approved":1217,"funded":938,"principal_cents":186230000,"revenue_cents":46921511,"loss_cents":13869242,"service_cents":3265095,"spend_cents":4646400,"contribution_cents":25140774}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('cells').textContent);
+const names=[...new Set(data.map(d=>d.channel))];
+const months=['Jan','Feb','Mar','Apr','May','Jun'];
+const periods=[
+ ['aj','Apr vs Jun',[4],[6],'Apr','Jun'],['qq','Q1 vs Q2',[1,2,3],[4,5,6],'Q1','Q2'],
+ ['am','Apr vs May',[4],[5],'Apr','May'],['mj','May vs Jun',[5],[6],'May','Jun'],
+ ['jj','Jan vs Jun',[1],[6],'Jan','Jun'],['h1','Jan to Jun',[],[1,2,3,4,5,6],'','Jan to Jun'],
+ ['q1','Q1 only',[],[1,2,3],'','Q1'],['q2','Q2 only',[],[4,5,6],'','Q2'],
+ ...months.map((m,i)=>['m'+(i+1),m+' only',[],[i+1],'',m])];
+names.forEach(n=>$('channel').add(new Option(n,n)));
+periods.forEach(p=>$('period').add(new Option(p[1],p[0])));
+const columns=Object.keys(data[0]).slice(2);
+const sum=rows=>Object.fromEntries(columns.map(k=>[k,rows.reduce((s,r)=>s+r[k],0)]));
+const mon=d=>+d.month.slice(-2);
+const n=x=>x.toLocaleString('en-US');
+const num=(x,k=2)=>x.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
+const money=(x,k=2)=>'$'+num(x,k);
+const pct=(a,b)=>b?num(100*a/b)+'%':'—';
+const unit=(a,b)=>b?money(a/(100*b)):'—';
+const signed=(x,f=n)=>(x<0?'−':x>0?'+':'')+f(Math.abs(x));
+const delta=(x,f=n)=>'<span class="'+(x<0?'negative':'positive')+'">'+signed(x,f)+'</span>';
+const change=(x,y)=>signed(100*(x-y),v=>num(v)+' pp');
+function selected(){
+ const [,title,b,a,prior,current]=periods.find(z=>z[0]===$('period').value);
+ const channel=$('channel').value;
+ const all=data.filter(r=>channel==='*'||channel===r.channel);
+ const now=all.filter(r=>a.includes(mon(r))),before=all.filter(r=>b.includes(mon(r)));
+ return {all,now,before,current,prior,title,a,b,channel};
+}
+function table(id,head,body,total){
+ const line=(r,tag='td')=>'<tr>'+r.map(v=>'<'+tag+'>'+v+'</'+tag+'>').join('')+'</tr>';
+ $(id).innerHTML='<thead>'+line(head,'th')+'</thead><tbody>'+body.map(r=>line(r)).join('')+'</tbody>'+(total?'<tfoot>'+line(total)+'</tfoot>':'');
+}
+function render(){
+ const {all,now,before,current,prior,a,b,channel}=selected();
+ const t=sum(now),o=sum(before),cmp=b.length>0;
+ const c=channel==='*'?'All channels':channel;
+ $('scope').textContent=c+'  /  '+current+' 2026'+(cmp?' compared with '+prior+' 2026':'');
+ const metrics=[
+ ['Applications',n(t.applications),cmp?signed(t.applications-o.applications)+' vs '+prior:'Selected applications'],
+ ['Funded loans',n(t.funded),cmp?signed(t.funded-o.funded)+' vs '+prior:'Completed funding'],
+ ['Funding rate',pct(t.funded,t.applications),cmp?change(t.funded/t.applications,o.funded/o.applications)+' vs '+prior:'Funded / applications'],
+ ['Cost per funded loan',unit(t.spend_cents,t.funded),cmp?signed((t.spend_cents/t.funded-o.spend_cents/o.funded)/100,v=>money(v))+' vs '+prior:'Acquisition spend / funded']];
+ $('kpis').innerHTML=metrics.map(row=>'<div class="kpi"><span>'+row[0]+'</span><b>'+row[1]+'</b><small>'+row[2]+'</small></div>').join('');
+ $('fdesc').textContent=current+' 2026, '+c.toLowerCase()+'. Step rates use the previous stage.';
+ const stages=[['Applications',t.applications],['Verified',t.verified],['Approved',t.approved],['Funded',t.funded]];
+ $('stages').innerHTML=stages.map(([label,count],i)=>'<tr><td>'+label+'</td><td>'+n(count)+'</td><td>'+(i?pct(count,stages[i-1][1]):'—')+'</td><td>'+pct(count,t.applications)+'</td></tr>').join('');
+ $('explain').textContent=cmp?'Verification changed by '+change(t.verified/t.applications,o.verified/o.applications)+'. Approval among verified applications changed by '+change(t.approved/t.verified,o.approved/o.verified)+'.':n(t.applications-t.verified)+' applications did not reach verification. The dataset contains no reason codes.';
+ const key=$('measure').value;
+ const values=months.map((m,i)=>{const r=sum(all.filter(d=>mon(d)===i+1));return {fund:r.funded/r.applications*100,verify:r.verified/r.applications*100,apps:r.applications,funded:r.funded,cac:r.spend_cents/r.funded/100,value:r.contribution_cents/r.funded/100}[key]});
+ const fmt=x=>['fund','verify'].includes(key)?num(x)+'%':['cac','value'].includes(key)?money(x):n(x);
+ const max=['fund','verify'].includes(key)?100:Math.max(...values);
+ $('context').textContent=c+' · Jan to Jun 2026 · Scale from 0 to '+fmt(max);
+ $('bars').innerHTML=values.map((v,i)=>'<div class="barline '+(a.includes(i+1)?'current':b.includes(i+1)?'prior':'')+'"><span>'+months[i]+'</span><span class="track"><i class="bar" style="width:'+100*v/max+'%"></i></span><strong>'+fmt(v)+'</strong></div>').join('');
+ $('key').innerHTML='<span><i style="background:#254e78"></i>'+current+'</span>'+(cmp?'<span><i style="background:#628595"></i>'+prior+'</span>':'')+(a.length+b.length<6?'<span><i style="background:#c7cbd0"></i>Other months</span>':'');
+ const pairs=names.filter(k=>channel==='*'||channel===k).map(k=>[k,sum(now.filter(d=>d.channel===k)),sum(before.filter(d=>d.channel===k))]);
+ $('changeTitle').textContent=cmp?current+' compared with '+prior:'Channel performance in '+current;
+ $('chnote').textContent=cmp?'Changes equal '+current+' minus '+prior+'. Funding rates use all applications. Contribution is modeled.':'Each rate uses all applications in the selected period. Contribution is modeled.';
+ const header=cmp?['Channel','Apps change',prior+' funded',current+' funded','Loan change',prior+' rate',current+' rate','Contribution change']:['Channel','Applications','Verified','Approved','Funded','Funding rate','Contribution'];
+ const row=(k,x,y)=>cmp?[k,delta(x.applications-y.applications),n(y.funded),n(x.funded),delta(x.funded-y.funded),pct(y.funded,y.applications),pct(x.funded,x.applications),delta((x.contribution_cents-y.contribution_cents)/100,v=>money(v))]:[k,n(x.applications),n(x.verified),n(x.approved),n(x.funded),pct(x.funded,x.applications),money(x.contribution_cents/100)];
+ table('detail',header,pairs.map(r=>row(...r)),pairs.length>1?row('Total',t,o):null);
+ $('moneyTitle').textContent='Modeled economics for '+c.toLowerCase();
+ const econ=(label,x)=>[label,...['revenue','loss','service','spend','contribution'].map(k=>money(x[k+'_cents']/100)),unit(x.spend_cents,x.funded),unit(x.contribution_cents,x.funded)];
+ table('economics',['Period','Revenue','Credit loss','Servicing','Acquisition','Contribution','Cost / funded','Contrib. / funded'],[...(cmp?[econ(prior,o)]:[]),econ(current,t)],null);
+}
+['period','channel','measure'].forEach(id=>$(id).addEventListener('change',render));
+$('reset').onclick=()=>{$('period').value='aj';$('channel').value='*';$('measure').value='fund';render()};
+$('export').onclick=()=>{
+ const {now,before,channel}=selected();
+ const head=['month','channel',...columns.map(k=>k.replace('_cents','_usd')),'verified_pct','funded_pct'];
+ const lines=[head,...[...before,...now].map(d=>[d.month,d.channel,...columns.map(k=>k.endsWith('_cents')?(d[k]/100).toFixed(2):d[k]),(100*d.verified/d.applications).toFixed(6),(100*d.funded/d.applications).toFixed(6)])];
+ const csv=lines.map(r=>r.map(z=>'"'+String(z).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='lending_'+(channel==='*'?'all':channel.replaceAll(' ','_'))+'_'+$('period').value+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+render();
+</script></body></html>
